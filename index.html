@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Tic Tac Toe</p>
+          <h1>Play with friends or challenge the computer</h1>
+          <p class="subtext">Enter your names, choose a mode, and enjoy an elegant chessboard-style game with night mode.</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle night mode">Night mode</button>
+      </header>
+
+      <main class="layout">
+        <section class="panel settings-panel">
+          <div class="card">
+            <h2>Game Settings</h2>
+            <div class="form-grid">
+              <label>
+                Player 1
+                <input type="text" id="player1Name" placeholder="X name" value="Player 1" />
+              </label>
+              <label>
+                Player 2
+                <input type="text" id="player2Name" placeholder="O name" value="Player 2" />
+              </label>
+            </div>
+            <div class="radio-group">
+              <label class="radio-button">
+                <input type="radio" name="mode" value="local" checked />
+                <span>Local multiplayer</span>
+              </label>
+              <label class="radio-button">
+                <input type="radio" name="mode" value="computer" />
+                <span>Play against computer</span>
+              </label>
+            </div>
+            <button id="startGameBtn" class="primary-btn">Start Game</button>
+          </div>
+
+          <div class="card scoreboard">
+            <h2>Scoreboard</h2>
+            <div class="scores">
+              <div>
+                <span id="scoreX">X Wins: 0</span>
+              </div>
+              <div>
+                <span id="scoreO">O Wins: 0</span>
+              </div>
+              <div>
+                <span id="scoreTies">Ties: 0</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel game-panel">
+          <div class="card game-info">
+            <div class="status-row">
+              <div>
+                <p class="label">Current mode</p>
+                <p id="modeLabel">Local multiplayer</p>
+              </div>
+              <div>
+                <p class="label">Next turn</p>
+                <p id="turnLabel">Player 1 (X)</p>
+              </div>
+            </div>
+            <button id="resetBtn" class="secondary-btn">Reset board</button>
+          </div>
+
+          <div class="board" id="board">
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel history-panel">
+        <div class="card history-card">
+          <div class="history-header">
+            <h2>Match History</h2>
+            <button id="clearHistoryBtn" class="link-btn">Clear history</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <p class="empty-state">No games played yet. Start a match to record a win.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
